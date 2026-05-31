@@ -51,22 +51,6 @@ fanyi/
 
 ### 安装与运行
 
-```bash
-# 1. 安装依赖
-npm install
-
-# 2. 开发模式（热更新）
-npm run dev
-
-# 3. 打包为 exe
-npm run build
-npm run package
-```
-
-打包产物在 `dist/` 目录：
-- `dist/快捷翻译 1.0.0.exe` — 便携单文件（拷贝即用）
-- `dist/win-unpacked/` — 解压版（启动更快，适合日常使用）
-
 ### 双击启动
 
 Windows 用户可直接双击 `启动.bat` 运行（无需命令行）。
