@@ -1,0 +1,20 @@
+appId: com.fanyi.quick-translate
+productName: 快捷翻译
+directories:
+  output: dist
+  buildResources: resources
+win:
+  target:
+    - target: portable
+      arch: [x64]
+  icon: resources/icon.png
+  signAndEditExecutable: false
+asar:
+  smartUnpack: true
+files:
+  - out/**/*
+  - resources/**/*
+  - tessdata/**/*
+extraResources:
+  - from: tessdata
+    to: tessdata
