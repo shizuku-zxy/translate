@@ -1,0 +1,21 @@
+# 依赖
+node_modules/
+
+# 构建产物
+out/
+dist/
+*.tsbuildinfo
+
+# 运行数据与日志
+.userdata/
+*.log
+/*.traineddata
+
+# 本地验证证据(不入库)
+docs/e2e-evidence/
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -11,10 +11,14 @@ win:
   signAndEditExecutable: false
 asar:
   smartUnpack: true
+# tesseract.js 运行时要 spawn worker 脚本并加载 wasm core,
+# 从 asar 内直接执行是已知坑 → 显式解包,保证打包后离线 OCR 可用
+asarUnpack:
+  - node_modules/tesseract.js/**/*
+  - node_modules/tesseract.js-core/**/*
 files:
   - out/**/*
   - resources/**/*
-  - tessdata/**/*
 extraResources:
   - from: tessdata
     to: tessdata

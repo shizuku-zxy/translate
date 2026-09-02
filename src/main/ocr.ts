@@ -19,8 +19,12 @@ const tessdataPath = app.isPackaged
   ? join(process.resourcesPath, 'tessdata')
   : join(__dirname, '../../tessdata')
 
-async function getWorker(langs: string): Promise<any> {
-  if (workerCache && workerLang === langs) {
+// 中英合并识别:纯中文/纯英文/中英混排均覆盖(tessdata 已同时内置 chi_sim + eng)
+const OCR_LANGS = ['chi_sim', 'eng']
+
+async function getWorker(langs: string[]): Promise<any> {
+  const key = langs.join('+')
+  if (workerCache && workerLang === key) {
     return workerCache
   }
   if (workerCache) {
@@ -29,15 +33,14 @@ async function getWorker(langs: string): Promise<any> {
   workerCache = await Tesseract.createWorker(langs, 1, {
     langPath: tessdataPath
   })
-  workerLang = langs
+  workerLang = key
   return workerCache
 }
 
 export async function recognizeText(imageBase64: string): Promise<OCRResult> {
   const buffer = Buffer.from(imageBase64, 'base64')
 
-  // chi_sim 模式下同时识别中文和英文字符
-  const worker = await getWorker('chi_sim')
+  const worker = await getWorker(OCR_LANGS)
   const { data } = await worker.recognize(buffer)
 
   return {

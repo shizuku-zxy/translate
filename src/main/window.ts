@@ -2,6 +2,12 @@ import { BrowserWindow, screen } from 'electron'
 import { join } from 'path'
 
 let mainWindow: BrowserWindow | null = null
+let isQuitting = false
+
+/** 标记真正退出(由托盘「退出」触发),放行窗口关闭 */
+export function setQuitting(): void {
+  isQuitting = true
+}
 
 export function createWindow(): BrowserWindow {
   const { width: screenWidth } = screen.getPrimaryDisplay().workAreaSize
@@ -32,9 +38,14 @@ export function createWindow(): BrowserWindow {
     mainWindow.loadFile(join(__dirname, '../renderer/index.html'))
   }
 
+  // ✕ 关闭 → 隐藏到托盘(可随时从托盘找回);仅真正退出时放行
   mainWindow.on('close', (e) => {
-    e.preventDefault()
-    mainWindow?.hide()
+    if (!isQuitting) {
+      e.preventDefault()
+      mainWindow?.hide()
+    } else {
+      mainWindow = null
+    }
   })
 
   return mainWindow
@@ -42,4 +53,25 @@ export function createWindow(): BrowserWindow {
 
 export function getMainWindow(): BrowserWindow | null {
   return mainWindow
+}
+
+export function showMainWindow(): void {
+  if (!mainWindow || mainWindow.isDestroyed()) {
+    mainWindow = createWindow()
+  }
+  mainWindow.show()
+  mainWindow.focus()
+}
+
+export function toggleMainWindow(): void {
+  if (!mainWindow || mainWindow.isDestroyed()) {
+    showMainWindow()
+    return
+  }
+  if (mainWindow.isVisible() && !mainWindow.isMinimized()) {
+    mainWindow.hide()
+  } else {
+    mainWindow.show()
+    mainWindow.focus()
+  }
 }
